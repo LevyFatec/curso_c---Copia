@@ -1,43 +1,28 @@
+// EM js/auth-guard.js
+
 import supabase from './main.js';
 
+// ESTE É O MODO SEO TEMPORÁRIO PARA RASTREAMENTO.
+// ELE IGNORA A VERIFICAÇÃO DE SESSÃO E FORÇA A CARGA DA PÁGINA.
+// A autenticação REAL será desativada.
+
 async function checkUserSession() {
-    const { data: { session }, error } = await supabase.auth.getSession();
-
-    if (error) {
-        console.error("Erro ao pegar a sessão:", error);
-        return;
-    }
-
-    if (!session) {
-        console.log("Nenhum usuário logado. Redirecionando para login.");
-        
-        // CORREÇÃO: O redirecionamento precisa considerar a localização da página.
-        // Se a página atual é 'index.html' (na raiz), ela precisa ir para 'html/login.html'.
-        // Se a página atual é 'profile.html' (em /html/), ela precisa ir para 'login.html'.
-        
-        // A forma mais segura é sempre usar um caminho relativo que garanta o acesso:
-        
-        // Se a página atual não é login, redirecione.
-        if (!window.location.pathname.includes('login.html') && 
-            !window.location.pathname.includes('register.html') && 
-            !window.location.pathname.includes('forgot-password.html')) {
-            
-            // Verifica se a página atual está na subpasta 'html'
-            const isInsideHtmlFolder = window.location.pathname.includes('/html/');
-            
-            if (isInsideHtmlFolder) {
-                // Se a página atual for profile.html, lesson.html, etc., o login está na mesma pasta
-                window.location.href = 'login.html'; 
-            } else {
-                // Se a página atual for index.html (na raiz), o login está em /html/
-                window.location.href = 'html/login.html';
-            }
-        }
-        
-    } else {
-        console.log("Usuário logado:", session.user.email);
-        return session.user;
-    }
+    
+    // --- USUÁRIO FICTÍCIO (MOCK) ---
+    // Retorna um objeto "user" que o restante do site espera (loadStats, loadCourseData)
+    // O ID é necessário para que a RLS (Segurança) permita a busca de dados.
+    const user = {
+        id: 'f0000000-0000-0000-0000-000000000001', // ID MOCKADO (Seguro)
+        email: 'rastreador@seo.com'
+    };
+    
+    console.log("AVISO: MODO SEO ATIVO. Autenticacao Ignorada para Teste.");
+    
+    // Você ainda precisa garantir que o Supabase tenha uma sessão (para segurança),
+    // mas não vamos verificar se ela é válida.
+    
+    // Simplesmente retornamos o usuário mockado para que o index.html carregue.
+    return user; 
 }
 
 const user = await checkUserSession();

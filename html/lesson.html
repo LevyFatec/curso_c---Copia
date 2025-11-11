@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aula</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+    <header>
+        <h1 id="lesson-title">Carregando aula...</h1>
+        <nav>
+            <a href="/index.html"><i class="fa-solid fa-arrow-left"></i> Voltar ao Curso</a>
+            <button id="logout-button"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+        </nav>
+    </header>
+    <main class="content-expanded">
+        <div id="lesson-content-container">
+            <p>Carregando conteúdo...</p>
+        </div>
+        <div id="lesson-actions">
+            <button id="complete-lesson-button"><i class="fa-solid fa-check"></i> Marcar como Concluída</button>
+        </div>
+        
+        <span id="complete-message" style="color: green; margin-left: 10px;"></span>
+
+        <div id="lesson-navigation">
+    <button id="prev-lesson-button"><i class="fa-solid fa-arrow-left"></i> Aula Anterior</button>
+    <button id="next-lesson-button">Próxima Aula <i class="fa-solid fa-arrow-right"></i></button>
+</div>
+    </main>
+    <script type="module" src="/js/main.js"></script>
+    <script type="module" src="/js/auth-guard.js"></script>
+    <script type="module" src="/js/lesson-logic.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-core.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/plugins/autoloader/prism-autoloader.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-c.min.js"></script>
+</body>
+</html>
